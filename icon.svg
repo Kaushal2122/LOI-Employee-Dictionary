@@ -1,1 +1,10 @@
 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="90" fill="#003b18"/>
+  <g fill="#62ed00">
+    <path d="M54 360 140 90h56l60 58 60-58h56l86 270H342L276 190l-20-18-20 18-66 170z"/>
+    <path d="M54 372h404v48H54z"/>
+    <circle cx="431" cy="91" r="39" fill="none" stroke="#62ed00" stroke-width="8"/>
+    <text x="431" y="105" font-size="42" font-weight="bold" text-anchor="middle" fill="#62ed00">R</text>
+  </g>
+</svg>
