@@ -1,293 +1,865 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#164b3d">
-<meta name="description" content="Loesche employee directory">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>LOI Employee Directory</title>
+<title>Loesche Employee Directory</title>
 
-<!-- PWA Manifest -->
+<meta name="theme-color" content="#8CC63F">
+<meta name="description" content="Loesche Employee Directory - Contact and team finder">
+
 <link rel="manifest" href="./manifest.webmanifest">
-
-<!-- Browser and mobile icons -->
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 
 <style>
-:root{--green:#164b3d;--lime:#8CC63F;--bg:#f4f7f5;--ink:#17231e;--muted:#68766f;--line:#e2e9e4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(120deg,#123e33,var(--green));color:white;padding:22px max(16px,calc((100% - 1100px)/2)) 24px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;display:block;object-fit:contain;flex:0 0 46px;border-radius:10px;background:#fff;padding:2px}
-.brand h1{font-size:19px;margin:0}
-.brand p{margin:2px 0 0;color:#d6e5dc;font-size:12px}
-button,.filebtn{border:0;border-radius:10px;padding:11px 14px;font:600 13px system-ui;cursor:pointer}
-.install{background:var(--lime);color:#173525}
-.secondary{background:#eaf2ed;color:var(--green)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-main{max-width:1100px;margin:20px auto;padding:0 16px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}
-.stat strong{font-size:22px;color:var(--green);display:block}
-.stat span{font-size:12px;color:var(--muted)}
-.filters{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 220px 160px;gap:9px;margin-bottom:14px}
-input,select{width:100%;min-width:0;padding:12px;border:1px solid #d7e1da;border-radius:9px;background:white;font:14px system-ui;outline-color:var(--lime)}
-#resultsInfo{color:var(--muted);font-size:12px;margin:8px 2px}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.person{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
-.personHead{display:flex;gap:11px;align-items:center}
-.avatar{width:42px;height:42px;border-radius:50%;background:#eaf3e9;color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}
-.person h2{font-size:15px;margin:0 0 2px}
-.sub{font-size:12px;color:var(--muted)}
-.location{margin-left:auto;font-size:11px;color:#52665a;background:#f1f5f2;padding:4px 7px;border-radius:20px;white-space:nowrap}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.actions a,.more{font-size:12px;text-decoration:none;border-radius:8px;padding:8px 10px;font-weight:650}
-.call{background:#e8f5ed;color:#146b3c}
-.wa{background:#e7f6ef;color:#087c51}
-.mail{background:#eef2f7;color:#31506c}
-.more{background:#f1f4f2;color:#3d5147;border:0;cursor:pointer}
-.details{display:none;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:12px;color:#526158;grid-template-columns:1fr 1fr;gap:7px}
-.details.open{display:grid}
-.details b{display:block;color:#1d3328;font-weight:650}
-.empty{grid-column:1/-1;background:white;padding:35px;text-align:center;border-radius:14px;color:var(--muted)}
-footer{max-width:1100px;margin:20px auto 35px;padding:0 16px;color:var(--muted);font-size:11px}
-@media(max-width:680px){
-header{padding:17px 15px 20px}
-.brand h1{font-size:16px}
-.top{align-items:flex-start}
-.filters{grid-template-columns:1fr 1fr}
-.filters input{grid-column:1/-1}
-.list{grid-template-columns:1fr}
-.stats{gap:7px}
-.stat{padding:10px}
-.stat strong{font-size:19px}
-.location{display:none}
+:root {
+  --green: #8CC63F;
+  --dark: #164b3d;
+  --light: #f5f8f3;
+  --border: #e2e8e0;
+  --text: #24312b;
+  --muted: #6b7770;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--text);
+}
+
+.container {
+  width: min(1200px, 94%);
+  margin: auto;
+}
+
+/* HEADER */
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* HEADER LOGO - FIXED SIZE */
+.logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  color: var(--dark);
+}
+
+.brand p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.install-btn {
+  background: var(--dark);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.install-btn[hidden] {
+  display: none;
+}
+
+/* MAIN */
+main {
+  padding: 25px 0 40px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.stat-card .number {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+.stat-card .label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* FILTERS */
+.toolbar {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 14px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--green);
+}
+
+.toolbar-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.result-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.export-btn {
+  background: var(--green);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #173323;
+}
+
+/* EMPLOYEE CARDS */
+.employee-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.employee-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.employee-card h3 {
+  margin: 0 0 6px;
+  color: var(--dark);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.designation {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.employee-info {
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.employee-info strong {
+  color: #435148;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.action-btn {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: #f8faf7;
+  color: var(--dark);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background: #eaf4df;
+}
+
+.details {
+  display: none;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.details.show {
+  display: block;
+}
+
+.empty {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+.status {
+  padding: 15px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px 0;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-list {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-card .number {
+    font-size: 21px;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .install-btn {
+    padding: 9px 12px;
+  }
 }
 </style>
 </head>
 
 <body>
-<header>
-<div class="top">
-<div class="brand">
-<img class="logo" src="./icon-192.png" alt="Loesche logo">
-<div>
-<h1>Employee Directory</h1>
-<p>Loesche • Contact & team finder</p>
-</div>
-</div>
-<button class="install" id="installBtn" hidden>Install App</button>
-</div>
 
-<div class="tools">
-<button class="secondary" id="refreshBtn">↻ Reload Excel data</button>
-<button class="secondary" id="exportBtn">↓ Export CSV</button>
-</div>
-<div id="dataStatus" style="margin-top:9px;font-size:12px;color:#d6e5dc" role="status">Loading Employee_Data.xlsx…</div>
+<header>
+  <div class="container header-inner">
+
+    <div class="brand">
+      <img class="logo" src="./icon-192.png" alt="Loesche logo">
+      <div>
+        <h1>Employee Directory</h1>
+        <p>Loesche • Contact &amp; team finder</p>
+      </div>
+    </div>
+
+    <button id="installBtn" class="install-btn" hidden>
+      ⬇ Install App
+    </button>
+
+  </div>
 </header>
 
-<main>
-<div class="stats">
-<div class="stat"><strong id="totalCount">193</strong><span>Employee records</span></div>
-<div class="stat"><strong id="phoneCount">186</strong><span>Mobile numbers available</span></div>
-<div class="stat"><strong id="deptCount">—</strong><span>Departments</span></div>
-</div>
+<main class="container">
 
-<div class="filters">
-<input id="search" placeholder="Search name, phone, email, employee code…" autocomplete="off">
-<select id="department"><option value="">All departments</option></select>
-<select id="location"><option value="">All locations</option></select>
-</div>
+  <div id="status" class="status">
+    Loading employee data...
+  </div>
 
-<div id="resultsInfo" aria-live="polite"></div>
-<section class="list" id="list"></section>
+  <section class="stats">
+    <div class="stat-card">
+      <div class="number" id="totalEmployees">0</div>
+      <div class="label">Total Employees</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="number" id="totalDepartments">0</div>
+      <div class="label">Departments</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="number" id="totalLocations">0</div>
+      <div class="label">Locations</div>
+    </div>
+  </section>
+
+  <section class="toolbar">
+
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search name, designation, mobile, email..."
+      autocomplete="off"
+    >
+
+    <select id="departmentFilter">
+      <option value="">All Departments</option>
+    </select>
+
+    <select id="locationFilter">
+      <option value="">All Locations</option>
+    </select>
+
+  </section>
+
+  <div class="toolbar-actions">
+    <span class="result-count" id="resultCount">
+      Showing 0 employees
+    </span>
+
+    <button class="export-btn" id="exportBtn">
+      Export CSV
+    </button>
+  </div>
+
+  <section class="employee-list" id="employeeList">
+  </section>
+
 </main>
 
 <footer>
-Employee records are loaded from Employee_Data.xlsx in this GitHub repository. To update the directory, replace that workbook in the repository and reload the app. Keep this file private and share it only with authorised colleagues.
+  Loesche Employee Directory
 </footer>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 <script>
-let employees=[];
-const $=id=>document.getElementById(id);
-const clean=s=>(s||'').replace(/\s+/g,' ').trim();
-const initials=n=>clean(n).split(' ').slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+"use strict";
 
-function safe(s){
-return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EXCEL_FILE = "./Employee_Data.xlsx";
+
+let employees = [];
+let deferredPrompt = null;
+
+const employeeList = document.getElementById("employeeList");
+const searchInput = document.getElementById("searchInput");
+const departmentFilter = document.getElementById("departmentFilter");
+const locationFilter = document.getElementById("locationFilter");
+const statusBox = document.getElementById("status");
+
+/* NORMALIZE EXCEL HEADERS */
+function normalize(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_\-().]/g, "");
 }
 
-function fillFilters(){
-const deps=[...new Set(employees.map(e=>clean(e.department)).filter(Boolean))].sort();
-const locs=[...new Set(employees.map(e=>clean(e.location)).filter(Boolean))].sort();
+/* READ EXCEL CELL USING POSSIBLE COLUMN NAMES */
+function getCell(row, aliases) {
+  const keys = Object.keys(row);
 
-$('department').innerHTML='<option value="">All departments</option>'+deps.map(x=>`<option>${safe(x)}</option>`).join('');
-$('location').innerHTML='<option value="">All locations</option>'+locs.map(x=>`<option>${safe(x)}</option>`).join('');
+  for (const alias of aliases) {
+    const wanted = normalize(alias);
 
-$('totalCount').textContent=employees.length;
-$('phoneCount').textContent=employees.filter(e=>e.mobile).length;
-$('deptCount').textContent=deps.length;
+    const actualKey = keys.find(
+      key => normalize(key) === wanted
+    );
+
+    if (actualKey !== undefined) {
+      return String(row[actualKey] ?? "").trim();
+    }
+  }
+
+  return "";
 }
 
-function render(){
-const q=clean($('search').value).toLowerCase(),d=$('department').value,l=$('location').value;
+/* MAP EXCEL DATA */
+function mapEmployee(row) {
+  return {
+    name: getCell(row, [
+      "name",
+      "employee name",
+      "empname"
+    ]),
 
-const rows=employees.filter(e=>
-(!d||e.department===d)&&
-(!l||e.location===l)&&
-(!q||[e.name,e.department,e.designation,e.location,e.email,e.mobile,e.telephone,e.employeeCode,e.reportingManager,e.hod].join(' ').toLowerCase().includes(q))
-);
+    department: getCell(row, [
+      "department",
+      "empdept"
+    ]),
 
-$('resultsInfo').textContent=`Showing ${rows.length} of ${employees.length} employees`;
+    designation: getCell(row, [
+      "designation",
+      "empdesg"
+    ]),
 
-$('list').innerHTML=rows.length?rows.map(e=>{
-const tel=(e.mobile||'').replace(/[^\d+]/g,'');
-const email=clean(e.email);
-const index=employees.indexOf(e);
+    location: getCell(row, [
+      "location",
+      "emploc"
+    ]),
 
-return `<article class="person">
-<div class="personHead">
-<div class="avatar">${safe(initials(e.name))}</div>
-<div style="min-width:0">
-<h2>${safe(clean(e.name)||'Name unavailable')}</h2>
-<div class="sub">${safe(e.designation||'')}${e.designation&&e.department?' · ':''}${safe(e.department||'Department not listed')}</div>
-</div>
-<span class="location">${safe(e.location||'')}</span>
-</div>
+    mobile: getCell(row, [
+      "mobile",
+      "mobile no",
+      "mobileno",
+      "mobile number"
+    ]),
 
-<div class="actions">
-${e.mobile?`<a class="call" href="tel:${safe(tel)}">☎ Call</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${safe(tel.replace(/\D/g,''))}">WhatsApp</a>`:`<span class="sub">Phone not available</span>`}
-${email?`<a class="mail" href="mailto:${safe(email)}">✉ Email</a>`:''}
-<button class="more" data-detail="${index}">Details</button>
-</div>
+    telephone: getCell(row, [
+      "telephone",
+      "teliphone",
+      "telephone extension",
+      "extension",
+      "tel"
+    ]),
 
-<div class="details" id="detail-${index}">
-<div>Employee code<b>${safe(e.employeeCode||'—')}</b></div>
-<div>Mobile number<b>${safe(e.mobile||'—')}</b></div>
-<div>Telephone / Extension<b>${safe(e.telephone||'—')}</b></div>
-<div>Location<b>${safe(e.location||'—')}</b></div>
-<div>Reporting manager<b>${safe(e.reportingManager||'—')}</b></div>
-<div>HOD<b>${safe(e.hod||'—')}</b></div>
-</div>
-</article>`;
-}).join(''):'<div class="empty">No matching employees found.</div>';
+    email: getCell(row, [
+      "email",
+      "email id",
+      "emailid"
+    ]),
+
+    employeeCode: getCell(row, [
+      "employeeCode",
+      "employee code",
+      "emp code",
+      "empcode"
+    ]),
+
+    reportingManager: getCell(row, [
+      "reportingManager",
+      "reporting manager",
+      "supervisor",
+      "superwisernm"
+    ]),
+
+    hod: getCell(row, [
+      "hod",
+      "head of department"
+    ])
+  };
 }
 
-$('list').addEventListener('click',ev=>{
-const b=ev.target.closest('[data-detail]');
-if(!b)return;
-const el=$('detail-'+b.dataset.detail);
-el.classList.toggle('open');
-b.textContent=el.classList.contains('open')?'Hide details':'Details';
+/* LOAD EXCEL */
+async function loadEmployees() {
+  try {
+    statusBox.textContent = "Loading Employee_Data.xlsx...";
+
+    const response = await fetch(
+      EXCEL_FILE + "?v=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        "Excel file not found. Please check Employee_Data.xlsx in GitHub."
+      );
+    }
+
+    const buffer = await response.arrayBuffer();
+
+    const workbook = XLSX.read(buffer, {
+      type: "array"
+    });
+
+    const sheetName =
+      workbook.SheetNames.find(
+        name => normalize(name) === "employees"
+      ) || workbook.SheetNames[0];
+
+    if (!sheetName) {
+      throw new Error("No worksheet found in Excel file.");
+    }
+
+    const worksheet = workbook.Sheets[sheetName];
+
+    const rows = XLSX.utils.sheet_to_json(worksheet, {
+      defval: ""
+    });
+
+    employees = rows
+      .map(mapEmployee)
+      .filter(emp =>
+        emp.name ||
+        emp.department ||
+        emp.mobile ||
+        emp.email
+      );
+
+    if (!employees.length) {
+      throw new Error("No employee records found in Excel file.");
+    }
+
+    populateFilters();
+    updateStats();
+    renderEmployees();
+
+    statusBox.style.display = "none";
+
+  } catch (error) {
+    console.error(error);
+
+    statusBox.style.display = "block";
+    statusBox.textContent =
+      "Unable to load employee data: " + error.message;
+  }
+}
+
+/* FILTER OPTIONS */
+function populateFilters() {
+  const departments = [
+    ...new Set(
+      employees
+        .map(emp => emp.department)
+        .filter(Boolean)
+    )
+  ].sort();
+
+  const locations = [
+    ...new Set(
+      employees
+        .map(emp => emp.location)
+        .filter(Boolean)
+    )
+  ].sort();
+
+  departmentFilter.innerHTML =
+    '<option value="">All Departments</option>';
+
+  locationFilter.innerHTML =
+    '<option value="">All Locations</option>';
+
+  departments.forEach(dept => {
+    const option = document.createElement("option");
+    option.value = dept;
+    option.textContent = dept;
+    departmentFilter.appendChild(option);
+  });
+
+  locations.forEach(location => {
+    const option = document.createElement("option");
+    option.value = location;
+    option.textContent = location;
+    locationFilter.appendChild(option);
+  });
+}
+
+/* STATISTICS */
+function updateStats() {
+  document.getElementById("totalEmployees").textContent =
+    employees.length;
+
+  document.getElementById("totalDepartments").textContent =
+    new Set(
+      employees.map(emp => emp.department).filter(Boolean)
+    ).size;
+
+  document.getElementById("totalLocations").textContent =
+    new Set(
+      employees.map(emp => emp.location).filter(Boolean)
+    ).size;
+}
+
+/* SAFE HTML */
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+/* FILTER EMPLOYEES */
+function getFilteredEmployees() {
+  const query = searchInput.value.trim().toLowerCase();
+  const department = departmentFilter.value;
+  const location = locationFilter.value;
+
+  return employees.filter(emp => {
+    const searchable = [
+      emp.name,
+      emp.department,
+      emp.designation,
+      emp.location,
+      emp.mobile,
+      emp.telephone,
+      emp.email,
+      emp.employeeCode,
+      emp.reportingManager,
+      emp.hod
+    ].join(" ").toLowerCase();
+
+    return (
+      (!query || searchable.includes(query)) &&
+      (!department || emp.department === department) &&
+      (!location || emp.location === location)
+    );
+  });
+}
+
+/* RENDER EMPLOYEE CARDS */
+function renderEmployees() {
+  const filtered = getFilteredEmployees();
+
+  document.getElementById("resultCount").textContent =
+    `Showing ${filtered.length} of ${employees.length} employees`;
+
+  employeeList.innerHTML = "";
+
+  if (!filtered.length) {
+    employeeList.innerHTML =
+      '<div class="empty">No employees found. Try another search.</div>';
+    return;
+  }
+
+  filtered.forEach((emp, index) => {
+    const card = document.createElement("article");
+    card.className = "employee-card";
+
+    const mobile = emp.mobile.replace(/[^\d+]/g, "");
+    const email = emp.email.trim();
+
+    const actions = [];
+
+    if (mobile) {
+      actions.push(
+        `<a class="action-btn" href="tel:${encodeURIComponent(mobile)}">📞 Call</a>`
+      );
+
+      const whatsappNumber = mobile.replace(/\D/g, "");
+
+      if (whatsappNumber) {
+        actions.push(
+          `<a class="action-btn" href="https://wa.me/${encodeURIComponent(whatsappNumber)}" target="_blank" rel="noopener">WhatsApp</a>`
+        );
+      }
+    }
+
+    if (email) {
+      actions.push(
+        `<a class="action-btn" href="mailto:${encodeURIComponent(email)}">✉ Email</a>`
+      );
+    }
+
+    actions.push(
+      `<button class="action-btn details-btn" type="button" aria-expanded="false">View Details</button>`
+    );
+
+    card.innerHTML = `
+      <h3>${escapeHTML(emp.name || "Name not available")}</h3>
+
+      <div class="designation">
+        ${escapeHTML(emp.designation || "Designation not available")}
+      </div>
+
+      <div class="employee-info">
+        <div><strong>Department:</strong> ${escapeHTML(emp.department || "-")}</div>
+        <div><strong>Location:</strong> ${escapeHTML(emp.location || "-")}</div>
+        <div><strong>Mobile:</strong> ${escapeHTML(emp.mobile || "-")}</div>
+        <div><strong>Email:</strong> ${escapeHTML(emp.email || "-")}</div>
+      </div>
+
+      <div class="actions">
+        ${actions.join("")}
+      </div>
+
+      <div class="details">
+        <div class="employee-info">
+          <div><strong>Employee Code:</strong> ${escapeHTML(emp.employeeCode || "-")}</div>
+          <div><strong>Telephone Extension:</strong> ${escapeHTML(emp.telephone || "-")}</div>
+          <div><strong>Reporting Manager:</strong> ${escapeHTML(emp.reportingManager || "-")}</div>
+          <div><strong>HOD:</strong> ${escapeHTML(emp.hod || "-")}</div>
+        </div>
+      </div>
+    `;
+
+    const detailsButton = card.querySelector(".details-btn");
+    const detailsBox = card.querySelector(".details");
+
+    detailsButton.addEventListener("click", () => {
+      const isOpen = detailsBox.classList.toggle("show");
+
+      detailsButton.textContent =
+        isOpen ? "Hide Details" : "View Details";
+
+      detailsButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+    });
+
+    employeeList.appendChild(card);
+  });
+}
+
+/* SEARCH AND FILTER EVENTS */
+searchInput.addEventListener("input", renderEmployees);
+departmentFilter.addEventListener("change", renderEmployees);
+locationFilter.addEventListener("change", renderEmployees);
+
+/* EXPORT CSV */
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const filtered = getFilteredEmployees();
+
+  if (!filtered.length) {
+    alert("No employee records to export.");
+    return;
+  }
+
+  const headers = [
+    "Name",
+    "Department",
+    "Designation",
+    "Location",
+    "Mobile",
+    "Telephone Extension",
+    "Email",
+    "Employee Code",
+    "Reporting Manager",
+    "HOD"
+  ];
+
+  const rows = filtered.map(emp => [
+    emp.name,
+    emp.department,
+    emp.designation,
+    emp.location,
+    emp.mobile,
+    emp.telephone,
+    emp.email,
+    emp.employeeCode,
+    emp.reportingManager,
+    emp.hod
+  ]);
+
+  const csv = [
+    headers,
+    ...rows
+  ].map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Loesche_Employee_Directory.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
 });
 
-['search','department','location'].forEach(id=>
-$(id).addEventListener(id==='search'?'input':'change',render)
-);
+/* PWA INSTALL */
+const installBtn = document.getElementById("installBtn");
 
-function headerKey(s){
-return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-}
-
-function cell(row,keys){
-const map={};
-Object.keys(row||{}).forEach(k=>map[headerKey(k)]=row[k]);
-for(const key of keys){
-const v=map[headerKey(key)];
-if(v!==undefined&&v!==null)return String(v).trim();
-}
-return '';
-}
-
-async function loadEmployeesFromExcel(){
-const status=$('dataStatus');
-status.textContent='Loading latest Employee_Data.xlsx…';
-
-try{
-if(!window.XLSX)throw new Error('Excel reader library did not load. Please check your internet connection and reload.');
-
-const response=await fetch('./Employee_Data.xlsx',{cache:'no-store'});
-if(!response.ok)throw new Error('Employee_Data.xlsx was not found in the GitHub repository (HTTP '+response.status+').');
-
-const bytes=await response.arrayBuffer();
-const workbook=XLSX.read(bytes,{type:'array',cellText:true,cellDates:false});
-const sheetName=workbook.SheetNames.includes('Employees')?'Employees':workbook.SheetNames[0];
-
-if(!sheetName)throw new Error('No worksheet found in Employee_Data.xlsx.');
-
-const rows=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{defval:'',raw:false});
-
-const fresh=rows.map(r=>({
-name:cell(r,['name','employee name','empname']),
-department:cell(r,['department','empdept']),
-designation:cell(r,['designation','empdesg']),
-location:cell(r,['location','emploc']),
-mobile:cell(r,['mobile','mobile no','mobileno','mobile number']),
-telephone:cell(r,['telephone','teliphone','telephone extension','extension','tel']),
-email:cell(r,['email','email id','emailid']),
-employeeCode:cell(r,['employeeCode','employee code','emp code','empcode']),
-reportingManager:cell(r,['reportingManager','reporting manager','supervisor','superwisernm']),
-hod:cell(r,['hod','head of department'])
-})).filter(e=>e.name||e.employeeCode);
-
-if(!fresh.length)throw new Error('No employee records found. Check the column headings in the Excel file.');
-
-employees=fresh;
-fillFilters();
-render();
-status.textContent=`✓ Loaded ${employees.length} employee records from Employee_Data.xlsx`;
-
-}catch(err){
-status.textContent='⚠ '+err.message;
-$('resultsInfo').textContent='Employee data could not be loaded.';
-$('list').innerHTML='<div class="empty">Could not load employee data. Check that Employee_Data.xlsx is in the same GitHub folder as index.html, then reload.</div>';
-}
-}
-
-$('refreshBtn').onclick=loadEmployeesFromExcel;
-
-$('exportBtn').onclick=()=>{
-const cols=['name','department','designation','location','mobile','telephone','email','employeeCode','reportingManager','hod'];
-const quote=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
-const csv=[cols.join(','),...employees.map(e=>cols.map(k=>quote(e[k])).join(','))].join('\r\n');
-
-const a=document.createElement('a');
-a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
-a.download='Loesche_Employee_Directory.csv';
-a.click();
-URL.revokeObjectURL(a.href);
-};
-
-loadEmployeesFromExcel();
-
-/* PWA Install */
-let deferredPrompt;
-
-window.addEventListener('beforeinstallprompt',e=>{
-e.preventDefault();
-deferredPrompt=e;
-$('installBtn').hidden=false;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredPrompt = event;
+  installBtn.hidden = false;
 });
 
-$('installBtn').onclick=async()=>{
-if(!deferredPrompt)return;
-deferredPrompt.prompt();
-await deferredPrompt.userChoice;
-deferredPrompt=null;
-$('installBtn').hidden=true;
-};
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) return;
 
-/* Service Worker */
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  deferredPrompt.prompt();
+
+  await deferredPrompt.userChoice;
+
+  deferredPrompt = null;
+  installBtn.hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+  installBtn.hidden = true;
+  deferredPrompt = null;
+});
+
+/* SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => {
+        console.error("Service Worker registration failed:", error);
+      });
+  });
 }
+
+/* START */
+loadEmployees();
+
 </script>
+
 </body>
 </html>
