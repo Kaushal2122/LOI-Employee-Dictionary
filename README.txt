@@ -1,30 +1,23 @@
-LOESCHE EMPLOYEE DIRECTORY — INSTALLABLE WEB APP
+LOESCHE EMPLOYEE DIRECTORY - EXCEL LINKED VERSION
 
-FILES
-- index.html: complete app and embedded employee snapshot
-- manifest.webmanifest: install metadata
-- sw.js: offline cache
-- icon.svg: app icon
+Upload these files into the SAME folder in your GitHub Pages repository:
+1. index.html
+2. Employee_Data.xlsx
+3. sw.js
 
-FEATURES
-- 193 employee records from the supplied HRMS HTML snapshot
-- Search by name, department, phone, email, employee code, manager or HOD
-- Filter by department and location
-- Call, WhatsApp and email links where available
-- Expand employee details
-- Export directory as CSV
-- Import a newer saved HRMS HTML file to refresh the directory
-- PWA install and offline use after first visit
+Keep your existing manifest.webmanifest in that folder.
 
-IMPORTANT
-This is a static snapshot, not a live connection to HRMS. To update it, save the latest fully loaded HRMS Employee Directory page as HTML and use "Import updated HRMS HTML". Then export CSV if needed. Employee contact details are internal company information; keep the app private and share only with authorised colleagues.
+HOW TO UPDATE EMPLOYEE DATA:
+- Download the latest employee workbook from HRMS.
+- Keep the sheet name as Employees (or the first sheet will be read).
+- Keep column headers matching these fields:
+  name, department, designation, location, mobile, telephone, email,
+  employeeCode, reportingManager, hod
+- Replace Employee_Data.xlsx in GitHub with the latest workbook and commit.
+- Open/reload the directory. The page fetches the workbook from GitHub.
+- If a phone/browser still shows old data, close the installed app fully and reopen it, then use Reload Excel data.
 
-GITHUB PAGES
-1. Upload all files keeping them in the same folder.
-2. In GitHub repository Settings > Pages, choose Deploy from a branch.
-3. Select main branch and /(root), then Save.
-4. Open the published URL using HTTPS.
-5. On Android Chrome: menu (⋮) > Install app / Add to Home screen.
-
-LOCAL TEST
-Open index.html for basic browsing. For PWA install/offline support, serve through localhost or HTTPS (e.g. VS Code Live Server).
+IMPORTANT:
+- The Excel workbook and index.html must be in the same repository folder.
+- This version uses the official SheetJS browser library from its CDN. It caches the library for offline use after the first successful online load.
+- Keep employee contact data private and only in an access-controlled, authorised repository. GitHub Pages repositories are publicly accessible unless your hosting/access setup explicitly supports private access.
